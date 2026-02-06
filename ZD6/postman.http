@@ -1,0 +1,174 @@
+@baseUrl=http://localhost:3000
+@contentType=application/json
+
+##### GENERATE DATA
+PUT {{baseUrl}}/actors
+Content-Type: {{contentType}}
+
+[
+    {"name": "Morgan Freeman", "birthYear": 1937, "movies": [4222334] },
+    {"name": "Marlon Brando", "birthYear": 1924, "movies": [5211223] },
+    {"name": "Al Pacino", "birthYear": 1940, "movies": [5211223] }
+]
+
+### Movies
+PUT {{baseUrl}}/movies
+Content-Type: {{contentType}}
+
+[
+    {
+        "title": "The Shawshank Redemption",
+        "year": 1994,
+        "genre": "Drama",
+        "director": "Frank Darabont"
+    },
+    {
+        "title": "The Godfather",
+        "year": 1972,
+        "genre": "Crime",
+        "director": "Francis Ford Coppola"
+    },
+    {
+        "title": "The Dark Knight",
+        "year": 2008,
+        "genre": "Action",
+        "director": "Christopher Nolan"
+    }
+]
+
+
+##########   MOVIES
+
+###
+GET {{baseUrl}}/movies
+
+### QUERY
+GET {{baseUrl}}/movies?max_year=2000&min_year=1990
+
+### QUERY ERROR
+GET {{baseUrl}}/movies?max_year=1950&min_year=2000
+
+### QUERY
+GET {{baseUrl}}/movies?max_year=2000
+
+### QUERY
+GET {{baseUrl}}/movies?min_year=2000
+
+### QUERY ERROR nije int
+GET {{baseUrl}}/movies?min_year=200a
+
+### By ID
+GET {{baseUrl}}/movies/6985d256d19ce28974168f74
+
+### VALID
+POST {{baseUrl}}/movies
+Content-Type: {{contentType}}
+
+{
+    "title": "Movie Test !",
+    "year": 2026,
+    "genre": "Horror",
+    "director": "Ivan Tacko"
+}
+
+### ERROR
+POST {{baseUrl}}/movies
+Content-Type: {{contentType}}
+
+{
+    "title": "Movie Test !",
+    "genre": "Horror",
+    "director": "Ivan Tacko"
+}
+
+### ERROR ID
+PATCH {{baseUrl}}/movies/34
+Content-Type: {{contentType}}
+
+{
+    "title": "Movie Test !",
+    "year": 2026,
+    "genre": "Horror",
+    "director": "Ivan Tacko"
+}
+
+### VALID
+PATCH {{baseUrl}}/movies/6985feec782eb4bef4f0cb8c
+Content-Type: {{contentType}}
+
+{
+    "title": "Movie Test !",
+    "year": 2026,
+    "genre": "Horror",
+    "director": "Ivan Tacko"
+}
+
+### VALID
+PATCH {{baseUrl}}/movies/6985feec782eb4bef4f0cb8c
+Content-Type: {{contentType}}
+
+{
+    "director": "Joe Black"
+}
+
+##########   ACTORS
+
+###
+GET {{baseUrl}}/actors
+
+###
+GET {{baseUrl}}/actors/6985d306e93b0d3901de123a
+
+###
+GET {{baseUrl}}/actors?name=Marlon Brando
+
+### VALID
+POST {{baseUrl}}/actors
+Content-Type: {{contentType}}
+
+{
+    "name": "Johny Cash",
+    "birthYear": 1963
+}
+
+### VALID
+POST {{baseUrl}}/actors
+Content-Type: {{contentType}}
+
+{
+    "name": "Johny Snow",
+    "birthYear": 1563,
+    "movies": ["6985d256d19ce28974168f73","6985d256d19ce28974168f74"]
+}
+
+### ERROR
+POST {{baseUrl}}/actors
+Content-Type: {{contentType}}
+
+{
+    "name": "Johny Snow"
+}
+
+### VALID
+PATCH {{baseUrl}}/actors/123
+Content-Type: {{contentType}}
+
+{
+    "name": "Johny Snow",
+    "birthYear": 1563
+}
+
+### VALID
+PATCH {{baseUrl}}/actors/123
+Content-Type: {{contentType}}
+
+{
+    "name": "Johny Snow"
+}
+
+### ERROR
+PATCH {{baseUrl}}/actors/123
+Content-Type: {{contentType}}
+
+{
+}
